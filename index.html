@@ -83,6 +83,7 @@
       letter-spacing: var(--ls-widest);
       text-transform: uppercase;
       color: var(--color-text-secondary);
+      text-decoration: none;
       cursor: pointer;
       transition: color var(--duration-fast);
     }
@@ -99,11 +100,91 @@
       border: 1px solid var(--color-gold-dim);
       padding: var(--space-2) var(--space-6);
       cursor: pointer;
+      text-decoration: none;
       transition: background var(--duration-fast), color var(--duration-fast);
+      background: transparent;
     }
 
     .nav-cta:hover {
-      background: var(--color-gold-ghost);
+      background: rgba(240,180,41,0.1);
+    }
+
+    /* Hamburger (mobile) */
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .nav-hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--color-gold);
+      border-radius: 1px;
+      transition: all 0.25s ease;
+    }
+
+    /* Mobile nav drawer */
+    .nav-mobile-drawer {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 9999;
+      background: rgba(8,12,16,0.98);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(240,180,41,0.15);
+      flex-direction: column;
+      padding: 72px var(--space-8) var(--space-8);
+      gap: var(--space-6);
+    }
+
+    .nav-mobile-drawer.open { display: flex; }
+
+    .nav-mobile-link {
+      font-family: var(--font-technical);
+      font-size: var(--text-base);
+      font-weight: 600;
+      letter-spacing: var(--ls-widest);
+      text-transform: uppercase;
+      color: var(--color-text-secondary);
+      text-decoration: none;
+      padding: var(--space-3) 0;
+      border-bottom: 1px solid var(--color-border);
+      transition: color var(--duration-fast);
+    }
+
+    .nav-mobile-link:hover, .nav-mobile-link:focus { color: var(--color-gold); }
+
+    .nav-mobile-cta {
+      display: inline-block;
+      margin-top: var(--space-2);
+      font-family: var(--font-technical);
+      font-size: var(--text-sm);
+      font-weight: 700;
+      letter-spacing: var(--ls-widest);
+      text-transform: uppercase;
+      color: var(--color-void);
+      background: var(--color-gold);
+      padding: var(--space-4) var(--space-8);
+      text-decoration: none;
+      text-align: center;
+    }
+
+    .nav-mobile-close {
+      position: absolute;
+      top: var(--space-5);
+      right: var(--space-6);
+      background: none;
+      border: none;
+      color: var(--color-gold-dim);
+      font-size: 24px;
+      cursor: pointer;
+      line-height: 1;
     }
 
     /* ── HERO SECTION ────────────────────────────────────────────── */
@@ -1039,6 +1120,8 @@
     @media (max-width: 900px) {
       .landing-nav { padding: var(--space-4) var(--space-6); }
       .nav-links { display: none; }
+      .nav-cta { display: none; }
+      .nav-hamburger { display: flex; }
       .pricing-cards { grid-template-columns: 1fr; max-width: 440px; }
       .pricing-section { padding: var(--space-12) var(--space-6); }
       .enter-cta-section { padding: var(--space-12) var(--space-6); }
@@ -1059,19 +1142,36 @@
 
   <!-- ── NAVIGATION ────────────────────────────────────────────── -->
   <nav class="landing-nav" role="navigation" aria-label="Primary navigation">
-    <div class="nav-wordmark">thegame</div>
+    <a class="nav-wordmark" href="index.html" style="text-decoration:none;">thegame</a>
 
     <div class="nav-links">
-      <span class="nav-link" onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'})">Membership</span>
-      <span class="nav-link">The Floor</span>
-      <span class="nav-link">Maestro</span>
-      <span class="nav-link">About</span>
+      <a class="nav-link" href="#pricing">Membership</a>
+      <a class="nav-link" href="registry.html">The Floor</a>
+      <a class="nav-link" href="about.html">About</a>
+      <a class="nav-link" href="contact.html">Contact</a>
     </div>
 
-    <button class="nav-cta" onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'})" aria-label="View founding citizen membership">
+    <a class="nav-cta" href="registry.html" aria-label="Register as Founding Citizen">
       Founding Citizen
+    </a>
+
+    <!-- Hamburger (mobile) -->
+    <button class="nav-hamburger" id="nav-hamburger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-mobile-drawer">
+      <span></span>
+      <span></span>
+      <span></span>
     </button>
   </nav>
+
+  <!-- Mobile Nav Drawer -->
+  <div class="nav-mobile-drawer" id="nav-mobile-drawer" role="dialog" aria-label="Mobile navigation">
+    <button class="nav-mobile-close" id="nav-mobile-close" aria-label="Close navigation">&times;</button>
+    <a class="nav-mobile-link" href="#pricing" id="mobile-link-membership">Membership</a>
+    <a class="nav-mobile-link" href="registry.html">The Floor</a>
+    <a class="nav-mobile-link" href="about.html">About</a>
+    <a class="nav-mobile-link" href="contact.html">Contact</a>
+    <a class="nav-mobile-cta" href="registry.html">Register — Founding Citizen</a>
+  </div>
 
 
   <!-- ── HERO ──────────────────────────────────────────────────── -->
@@ -1370,7 +1470,7 @@
           </li>
         </ul>
 
-        <button class="card-cta secondary" onclick="enterFlow()" aria-label="Reserve Initiate Pass">
+        <button class="card-cta secondary" onclick="window.location.href='registry.html'" aria-label="Reserve Initiate Pass">
           Reserve Initiate Pass
         </button>
       </div>
@@ -1418,7 +1518,7 @@
           </li>
         </ul>
 
-        <button class="card-cta primary" onclick="enterFlow()" aria-label="Claim Citizen Pass founding rate">
+        <button class="card-cta primary" onclick="window.location.href='registry.html'" aria-label="Claim Citizen Pass founding rate">
           Claim Founding Rate
         </button>
       </div>
@@ -1465,7 +1565,7 @@
           </li>
         </ul>
 
-        <button class="card-cta teal-outline" onclick="enterFlow()" aria-label="Reserve Adept Pass">
+        <button class="card-cta teal-outline" onclick="window.location.href='registry.html'" aria-label="Reserve Adept Pass">
           Reserve Adept Pass
         </button>
       </div>
@@ -1487,7 +1587,7 @@
     <p class="enter-cta-heading">
       Build your persona. <em>Enter the floor.</em>
     </p>
-    <button class="btn-enter" onclick="enterFlow()" aria-label="Build your persona and enter thegame">
+    <button class="btn-enter" onclick="window.location.href='registry.html'" aria-label="Build your persona and enter thegame">
       Build My Identity
     </button>
     <p class="enter-cta-sub">No account required. Your identity package is yours to keep.</p>
@@ -1497,7 +1597,12 @@
   <!-- ── FOOTER ─────────────────────────────────────────────────── -->
   <footer class="landing-footer" role="contentinfo">
     <div class="footer-wordmark">thegame · Cesapheus Corporation LLC</div>
-    <div class="footer-legal">Clarksville, TN · &copy; 2026 · All rights reserved</div>
+    <div class="footer-legal" style="display:flex; gap: 20px; align-items:center; flex-wrap:wrap; justify-content:center;">
+      <a href="about.html"   style="color:inherit; text-decoration:none; opacity:.7; transition:opacity .2s;" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=.7">About</a>
+      <a href="contact.html" style="color:inherit; text-decoration:none; opacity:.7; transition:opacity .2s;" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=.7">Contact</a>
+      <a href="registry.html" style="color:inherit; text-decoration:none; opacity:.7; transition:opacity .2s;" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=.7">Register</a>
+      <span>Clarksville, TN · &copy; 2026 · All rights reserved</span>
+    </div>
   </footer>
 
 </div><!-- /landing-wrapper -->
@@ -1819,11 +1924,50 @@
 
   /* ── ENTER FLOW ────────────────────────────────────────────── */
   function enterFlow() {
-    // Navigate to persona builder (index.html)
-    // Uncomment and adjust path as needed:
-    // window.location.href = 'index.html';
-    alert('Persona builder coming soon — click OK to continue.\n\nIn production: redirect to index.html');
+    window.location.href = 'registry.html';
   }
+
+  /* ── MOBILE NAV ─────────────────────────────────────────────── */
+  (function () {
+    const hamburger = document.getElementById('nav-hamburger');
+    const drawer    = document.getElementById('nav-mobile-drawer');
+    const closeBtn  = document.getElementById('nav-mobile-close');
+    const membershipLink = document.getElementById('mobile-link-membership');
+
+    function openDrawer() {
+      drawer.classList.add('open');
+      hamburger.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeDrawer() {
+      drawer.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+
+    hamburger?.addEventListener('click', openDrawer);
+    closeBtn?.addEventListener('click', closeDrawer);
+
+    // Close drawer and smooth-scroll to pricing when mobile membership link tapped
+    membershipLink?.addEventListener('click', function (e) {
+      e.preventDefault();
+      closeDrawer();
+      setTimeout(() => {
+        document.getElementById('pricing')?.scrollIntoView({ behavior: 'smooth' });
+      }, 280);
+    });
+
+    // Close on backdrop tap (outside drawer content)
+    drawer?.addEventListener('click', function (e) {
+      if (e.target === drawer) closeDrawer();
+    });
+
+    // Close on Escape
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeDrawer();
+    });
+  })();
 
   /* ── NAV SCROLL EFFECT ─────────────────────────────────────── */
   const nav = document.querySelector('.landing-nav');
