@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="thegame — Build your identity. Enter the floor." />
+  <title>thegame — Cesapheus Corporation</title>
+
+  <!-- Design System -->
+  <link rel="stylesheet" href="css/design-system.css" />
+  <link rel="stylesheet" href="css/persona-site.css" />
+  <link rel="stylesheet" href="css/matchgrid.css" />
+
+  <!-- Three.js r128 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+
+  <!-- html2canvas (ID card capture) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
+
+  <!-- JSZip (identity package download) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
+
+  <!-- Stripe.js (card payment processing) -->
+  <script src="https://js.stripe.com/v3/" defer></script>
+  <!-- PayPal SDK — replace YOUR_CLIENT_ID with your PayPal app client ID -->
+  <script src="https://www.paypal.com/sdk/js?client-id=YOUR_PAYPAL_CLIENT_ID&vault=true&intent=subscription" defer></script>
+
+  <!-- App Modules — load order matters -->
+  <script src="js/state.js" defer></script>
+  <script src="js/utils.js" defer></script>
+  <script src="js/avatar.js" defer></script>
+  <script src="js/persona-steps.js" defer></script>
+  <script src="js/id-card.js" defer></script>
+  <script src="js/opponent.js" defer></script>
+  <script src="js/maestro.js" defer></script>
+  <script src="js/matchgrid.js" defer></script>
+  <script src="js/matchresult.js" defer></script>
+  <script src="js/pitch.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+
+<body class="page-wrapper">
+
+  <!-- ═══════════════════════════════════════════════════
+       SECTION: PERSONA SITE (Blocks 1–10)
+       Steps 1–7: Gamer tag → Rank → Avatar → Style →
+                  Origin → ID Card → Email → Download
+       ═══════════════════════════════════════════════════ -->
+  <div id="persona-site" class="persona-layout">
+
+    <!-- HEADER -->
+    <header class="persona-header" id="persona-header">
+      <div class="flex-start gap-4">
+        <!-- thegame wordmark -->
+        <div class="wordmark t-ceremony text-gold" style="font-size: 22px; font-weight: 900; letter-spacing: 0.12em;">
+          thegame
+        </div>
+        <div class="divider-v" style="height: 24px;"></div>
+        <div class="label text-muted" id="header-step-label">Build Your Identity</div>
+      </div>
+
+      <!-- Step progress dots -->
+      <div class="step-progress" id="step-progress-dots" aria-label="Step progress">
+        <!-- Injected by persona-steps.js -->
+      </div>
+
+      <div class="flex-end gap-3">
+        <span class="label text-dim" id="header-rank-display" aria-live="polite"></span>
+      </div>
+    </header>
+
+    <!-- CONTENT AREA -->
+    <div class="persona-content">
+
+      <!-- SIDEBAR (step navigation) -->
+      <aside class="persona-sidebar" id="persona-sidebar" aria-label="Step navigation">
+        <div class="flex-col gap-6">
+          <div>
+            <p class="overline" style="margin-bottom: var(--space-4);">Your Identity</p>
+            <nav id="step-nav" class="flex-col gap-2">
+              <!-- Injected by persona-steps.js -->
+            </nav>
+          </div>
+
+          <!-- Live preview snippet -->
+          <div id="sidebar-preview" class="card-ritual" style="display:none;">
+            <p class="label text-muted" style="margin-bottom: var(--space-3);">Preview</p>
+            <div id="sidebar-tag" class="t-scifi text-gold" style="font-size: var(--text-base); margin-bottom: var(--space-1);"></div>
+            <div id="sidebar-rank" class="label"></div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- MAIN STEP CONTENT -->
+      <main class="persona-main" id="persona-main" role="main">
+
+        <!-- ── STEP 1: GAMER TAG ───────────────────────────── -->
+        <section id="step-1" class="persona-step" data-step="1" aria-label="Step 1: Gamer Tag">
+          <!-- Injected by persona-steps.js -->
+        </section>
+
+        <!-- ── STEP 2: RANK INTENT ────────────────────────── -->
+        <section id="step-2" class="persona-step section-hidden" data-step="2" aria-label="Step 2: Rank Intent">
+          <!-- Injected by persona-steps.js -->
+        </section>
+
+        <!-- ── STEP 3: AVATAR ─────────────────────────────── -->
+        <section id="step-3" class="persona-step section-hidden" data-step="3" aria-label="Step 3: Avatar Builder">
+          <!-- Injected by persona-steps.js (avatar.js handles 3D) -->
+        </section>
+
+        <!-- ── STEP 4: ORIGIN (city/state + motto) ─────────── -->
+        <section id="step-4" class="persona-step section-hidden" data-step="4" aria-label="Step 4: Origin">
+          <!-- Injected by persona-steps.js -->
+        </section>
+
+        <!-- ── STEP 5: ID CARD PREVIEW ────────────────────── -->
+        <section id="step-5" class="persona-step section-hidden" data-step="5" aria-label="Step 5: ID Card">
+          <!-- Injected by id-card.js -->
+        </section>
+
+        <!-- ── STEP 6: EMAIL / RECORD ─────────────────────── -->
+        <section id="step-6" class="persona-step section-hidden" data-step="6" aria-label="Step 6: Join the Record">
+          <!-- Injected by persona-steps.js -->
+        </section>
+
+        <!-- ── STEP 7: SUBSCRIBE ───────────────────────────── -->
+        <section id="step-7" class="persona-step section-hidden" data-step="7" aria-label="Step 7: Subscribe">
+          <!-- Injected by persona-steps.js -->
+        </section>
+
+      </main>
+    </div><!-- /persona-content -->
+  </div><!-- /persona-site -->
+
+
+  <!-- ═══════════════════════════════════════════════════
+       SECTION: MATCH GRID (Blocks 11–18)
+       Full-viewport overlay, activated after persona complete
+       ═══════════════════════════════════════════════════ -->
+  <div id="matchgrid-site" class="section-hidden" aria-label="Match Grid Ritual">
+
+    <!-- WARNING BAR (avatar lock) -->
+    <div id="matchgrid-warning" class="warning-bar" role="alert" aria-live="polite">
+      <span>
+        Your avatar and persona are now locked for this session. &nbsp;
+        Adjustments will be available after launch date. &nbsp;
+        <strong>What you bring to this floor is what you have.</strong>
+      </span>
+      <button class="dismiss" id="warning-dismiss" aria-label="Dismiss warning">&times;</button>
+    </div>
+
+    <!-- THREE-COLUMN RITUAL LAYOUT -->
+    <div class="matchgrid-layout" id="matchgrid-layout">
+
+      <!-- LEFT: GUEST PANEL -->
+      <div class="panel-guest" id="panel-guest">
+        <div class="bg-corner-glow-left"></div>
+
+        <!-- Guest avatar canvas -->
+        <div id="guest-avatar-viewport" class="avatar-viewport" aria-label="Your avatar"></div>
+
+        <!-- Guest info bar -->
+        <div class="avatar-info-bar" id="guest-info-bar">
+          <div class="avatar-name t-scifi text-gold" id="guest-tag-display"></div>
+          <div class="rank-badge rank-badge-citizen" id="guest-rank-display"></div>
+          <div class="attr-bars-mini" id="guest-attrs-mini"></div>
+        </div>
+      </div>
+
+      <!-- CENTER: GRID PANEL -->
+      <div class="panel-center" id="panel-center">
+        <div class="bg-grid-texture"></div>
+
+        <!-- Step 1: Opponent reveal placeholder -->
+        <div id="step-opponent" class="matchgrid-step">
+          <div class="step-inner flex-col flex-center gap-6">
+            <div class="overline">Opponent Matched</div>
+            <div class="h2 t-ceremony text-primary" id="opponent-name-reveal"></div>
+            <div class="rank-badge" id="opponent-rank-reveal"></div>
+            <div class="lore-text t-body text-muted" id="opponent-flavor"></div>
+            <button class="btn btn-primary btn-lg" id="btn-acknowledge">ACKNOWLEDGE</button>
+          </div>
+        </div>
+
+        <!-- Step 2–3: Primary assignment CATEGORY/MODE -->
+        <div id="step-primary" class="matchgrid-step section-hidden">
+          <div class="assignment-cards" id="assignment-cards">
+            <!-- Injected by matchgrid.js -->
+          </div>
+          <div class="choice-grid" id="primary-choice-grid">
+            <!-- Injected by matchgrid.js -->
+          </div>
+        </div>
+
+        <!-- Step 4–6: Grid reveal + row/col selection -->
+        <div id="step-grid" class="matchgrid-step section-hidden">
+          <div class="game-grid-wrapper" id="game-grid-wrapper">
+            <div class="game-grid" id="game-grid" role="grid" aria-label="Game selection grid">
+              <!-- Injected by matchgrid.js -->
+            </div>
+          </div>
+          <div class="grid-selectors" id="grid-selectors">
+            <!-- Injected by matchgrid.js -->
+          </div>
+        </div>
+
+        <!-- Step 7: Game decision / lock -->
+        <div id="step-gamedecision" class="matchgrid-step section-hidden">
+          <div class="game-lock-display" id="game-lock-display">
+            <div class="overline" id="game-lock-category-mode"></div>
+            <div class="game-lock-name t-ceremony text-gold" id="game-lock-name"></div>
+            <div class="game-lock-divider divider"></div>
+            <button class="btn btn-primary btn-lg pulsing" id="btn-enter-floor">ENTER THE FLOOR</button>
+          </div>
+        </div>
+
+      </div><!-- /panel-center -->
+
+      <!-- RIGHT: OPPONENT PANEL -->
+      <div class="panel-opponent" id="panel-opponent">
+        <div class="bg-corner-glow-right"></div>
+
+        <!-- Opponent avatar canvas -->
+        <div id="opponent-avatar-viewport" class="avatar-viewport" aria-label="Opponent avatar"></div>
+
+        <!-- Opponent info bar -->
+        <div class="avatar-info-bar" id="opponent-info-bar">
+          <div class="avatar-name t-scifi" id="opponent-tag-display" style="color: var(--color-gold-dim);"></div>
+          <div class="rank-badge" id="opponent-rank-badge"></div>
+          <!-- Taunt bar -->
+          <div class="taunt-bar" id="opponent-taunt-bar" aria-live="polite"></div>
+          <div class="attr-bars-mini" id="opponent-attrs-mini"></div>
+        </div>
+      </div>
+
+      <!-- MAESTRO BAR (full width, grid row 2) -->
+      <div class="maestro-bar" id="maestro-bar" role="status" aria-live="polite">
+
+        <!-- Maestro sigil -->
+        <div class="maestro-sigil" id="maestro-sigil" aria-hidden="true">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="18,2 34,18 18,34 2,18" stroke="#2ad4c4" stroke-width="1.5" fill="rgba(42,212,196,0.08)"/>
+            <text x="18" y="23" text-anchor="middle" fill="#2ad4c4" font-family="Cinzel,serif" font-size="14" font-weight="700">M</text>
+          </svg>
+        </div>
+
+        <!-- Maestro text output -->
+        <div class="maestro-text t-ceremony" id="maestro-text" style="color: var(--color-maestro); flex:1; font-size: var(--text-base); letter-spacing: 0.04em;">
+          <!-- Typewriter output here -->
+        </div>
+
+        <!-- Volume control -->
+        <div class="flex-end gap-2" style="min-width: 120px;">
+          <span class="label text-dim" style="font-size: 9px;">VOL</span>
+          <input
+            type="range"
+            id="volume-control"
+            class="volume-slider"
+            min="0" max="1" step="0.05" value="0.5"
+            aria-label="Volume control"
+          />
+        </div>
+
+      </div><!-- /maestro-bar -->
+
+    </div><!-- /matchgrid-layout -->
+
+  </div><!-- /matchgrid-site -->
+
+
+  <!-- ═══════════════════════════════════════════════════
+       SECTION: MATCH RESULT (full-screen overlay)
+       ═══════════════════════════════════════════════════ -->
+  <div id="matchresult" class="section-hidden fullscreen-overlay" role="alertdialog" aria-label="Match result" aria-live="assertive">
+    <div class="result-flash" id="result-flash"></div>
+    <div class="result-content" id="result-content">
+      <div class="result-title t-ceremony" id="result-title"></div>
+      <div class="result-subtitle label" id="result-subtitle"></div>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════════════
+       SECTION: MEMBERSHIP PITCH (full-screen)
+       ═══════════════════════════════════════════════════ -->
+  <div id="membership-pitch" class="section-hidden fullscreen-overlay pitch-overlay" role="main" aria-label="Founding Citizen membership offer">
+    <!-- Injected by pitch.js -->
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════════════
+       HIDDEN: ID CARD RENDER TARGET
+       html2canvas reads this off-screen element
+       ═══════════════════════════════════════════════════ -->
+  <div id="id-card-render-target" aria-hidden="true" style="position:absolute; left:-9999px; top:0; width:400px;">
+    <!-- Injected and populated by id-card.js before capture -->
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════════════
+       SCREEN FLASH (full-viewport effect layer)
+       ═══════════════════════════════════════════════════ -->
+  <div id="screen-flash-layer" aria-hidden="true"
+    style="
+      position: fixed;
+      inset: 0;
+      z-index: var(--z-top);
+      pointer-events: none;
+      opacity: 0;
+      background: white;
+      transition: opacity 200ms ease-out;
+    ">
+  </div>
+
+</body>
+</html>

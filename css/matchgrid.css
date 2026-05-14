@@ -1,0 +1,723 @@
+/* ═══════════════════════════════════════════════════════════════
+   thegame — MATCH GRID CSS
+   Styles for MatchGrid v1.0 (Blocks 11–18)
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ─── FULLSCREEN OVERLAYS ────────────────────────────────────────── */
+.fullscreen-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  background: var(--color-void);
+}
+
+/* ─── AVATAR VIEWPORT ────────────────────────────────────────────── */
+.avatar-viewport {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--maestro-bar) + 100px); /* leave room for info bar */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.avatar-viewport canvas {
+  display: block;
+}
+
+/* Portrait fallback */
+.avatar-portrait-fallback {
+  width: 180px;
+  height: 220px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--border-radius-lg);
+  overflow: hidden;
+  background: var(--color-surface-high);
+  box-shadow: var(--shadow-panel);
+  position: relative;
+}
+
+.avatar-portrait-fallback img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ─── AVATAR INFO BAR ────────────────────────────────────────────── */
+.avatar-info-bar {
+  position: absolute;
+  bottom: calc(var(--maestro-bar));
+  left: 0;
+  right: 0;
+  padding: var(--space-4) var(--space-6);
+  background: linear-gradient(0deg, var(--color-surface) 0%, transparent 100%);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.avatar-name {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  letter-spacing: var(--ls-wide);
+}
+
+/* Taunt bar below opponent name */
+.taunt-bar {
+  font-family: var(--font-scifi);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: var(--color-gold-dim);
+  min-height: 20px;
+  opacity: 0;
+  transition: opacity var(--duration-slow) var(--ease-out);
+}
+
+.taunt-bar.visible {
+  opacity: 1;
+}
+
+/* Mini attribute bars */
+.attr-bars-mini {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: var(--space-2);
+}
+
+.attr-bar-mini-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.attr-bar-mini-label {
+  font-family: var(--font-technical);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  width: 32px;
+  flex-shrink: 0;
+}
+
+.attr-bar-mini-track {
+  flex: 1;
+  height: 2px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 1px;
+  overflow: hidden;
+}
+
+.attr-bar-mini-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-gold-dim), var(--color-gold));
+  border-radius: 1px;
+  transition: width 600ms var(--ease-out);
+}
+
+/* ─── MATCHGRID STEPS (center panel) ────────────────────────────── */
+.matchgrid-step {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6);
+}
+
+.step-inner {
+  width: 100%;
+  max-width: 340px;
+  text-align: center;
+}
+
+/* ─── STEP 1 — OPPONENT REVEAL ───────────────────────────────────── */
+#step-opponent .lore-text {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-style: italic;
+  color: var(--color-text-secondary);
+  line-height: var(--lh-base);
+  text-align: center;
+  max-width: 260px;
+}
+
+/* ─── ASSIGNMENT CARDS (Steps 2, 5) ─────────────────────────────── */
+.assignment-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+  width: 100%;
+  margin-bottom: var(--space-6);
+}
+
+.assignment-card {
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+  padding: var(--space-4);
+  text-align: center;
+}
+
+.assignment-card.yours {
+  border-color: var(--color-border-strong);
+  background: linear-gradient(135deg, var(--color-gold-ghost), var(--color-surface-raised));
+}
+
+.assignment-card.theirs {
+  opacity: 0.5;
+}
+
+.assignment-card-owner {
+  font-family: var(--font-scifi);
+  font-size: var(--text-xs);
+  letter-spacing: var(--ls-wider);
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-2);
+  text-transform: uppercase;
+}
+
+.assignment-card-role {
+  font-family: var(--font-ceremony);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--color-gold);
+  letter-spacing: var(--ls-wide);
+}
+
+.assignment-card.theirs .assignment-card-role {
+  color: var(--color-text-secondary);
+}
+
+/* ─── PRIMARY CHOICE GRID ────────────────────────────────────────── */
+.choice-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+  width: 100%;
+}
+
+.choice-card {
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+  padding: var(--space-5) var(--space-4);
+  cursor: pointer;
+  text-align: center;
+  transition: all var(--duration-fast) var(--ease-out);
+  position: relative;
+  overflow: hidden;
+}
+
+.choice-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--color-gold-ghost), transparent);
+  opacity: 0;
+  transition: opacity var(--duration-fast);
+}
+
+.choice-card:hover::before {
+  opacity: 1;
+}
+
+.choice-card:hover {
+  border-color: var(--color-border-strong);
+  transform: translateY(-2px);
+}
+
+.choice-card.selected {
+  border-color: var(--color-gold);
+  box-shadow: var(--shadow-gold-sm);
+}
+
+.choice-card.selected::before {
+  opacity: 1;
+}
+
+.choice-card-name {
+  font-family: var(--font-ceremony);
+  font-size: var(--text-base);
+  font-weight: 700;
+  letter-spacing: var(--ls-wide);
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-2);
+}
+
+.choice-card.selected .choice-card-name {
+  color: var(--color-gold);
+}
+
+.choice-card-desc {
+  font-family: var(--font-body);
+  font-size: 11px;
+  color: var(--color-text-muted);
+  line-height: var(--lh-base);
+  font-style: italic;
+}
+
+/* ─── GAME GRID ──────────────────────────────────────────────────── */
+.game-grid-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  padding-bottom: var(--space-3);
+}
+
+.game-grid {
+  display: grid;
+  grid-template-columns: 36px repeat(5, 1fr);
+  grid-template-rows: 32px repeat(5, 1fr);
+  gap: 3px;
+  min-width: 400px;
+  width: 100%;
+  min-height: 420px;
+}
+
+/* Axis labels */
+.grid-axis-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-technical);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+/* Grid cells */
+.grid-cell {
+  background: var(--color-cell-idle);
+  border: 1px solid var(--color-grid-line);
+  border-radius: 1px;
+  padding: 8px 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  cursor: default;
+  transition:
+    background-color var(--duration-fast),
+    border-color var(--duration-fast),
+    transform var(--duration-fast);
+  opacity: 0;
+  /* cascade animation applied via JS */
+}
+
+.grid-cell.visible {
+  animation: grid-cell-in 120ms var(--ease-out) forwards;
+}
+
+.grid-cell-text {
+  font-family: var(--font-technical);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  line-height: 1.25;
+}
+
+/* Hover state */
+.grid-cell:hover .grid-cell-text {
+  color: var(--color-text-primary);
+}
+
+.grid-cell:hover {
+  background: var(--color-cell-hover);
+  border-color: rgba(240,180,41,0.5);
+}
+
+/* Guest selection highlight */
+.grid-cell.guest-row,
+.grid-cell.guest-col {
+  background: rgba(42,212,196,0.06);
+  border-color: rgba(42,212,196,0.3);
+}
+
+/* Opponent highlight */
+.grid-cell.opp-row,
+.grid-cell.opp-col {
+  background: rgba(240,180,41,0.06);
+  border-color: rgba(240,180,41,0.3);
+}
+
+/* Locked/selected cell */
+.grid-cell.locked {
+  background: var(--color-cell-locked);
+  border-color: var(--color-gold);
+  animation: glow-lock 800ms var(--ease-out) forwards, cell-lock 400ms var(--ease-spring) forwards;
+}
+
+.grid-cell.locked .grid-cell-text {
+  color: var(--color-void);
+  font-weight: 700;
+}
+
+/* Dimmed (non-selected after lock) */
+.grid-cell.dimmed {
+  opacity: 0.12;
+  transition: opacity 400ms var(--ease-out);
+}
+
+/* Row/Column selectors */
+.grid-selectors {
+  width: 100%;
+  margin-top: var(--space-4);
+}
+
+.selector-row {
+  display: flex;
+  gap: var(--space-2);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.selector-btn {
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+  color: var(--color-text-secondary);
+  font-family: var(--font-technical);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: var(--ls-wider);
+  cursor: pointer;
+  transition: all var(--duration-fast);
+  text-transform: uppercase;
+}
+
+.selector-btn:hover {
+  border-color: var(--color-border-strong);
+  color: var(--color-text-primary);
+  background: var(--color-gold-ultra);
+}
+
+.selector-btn.selected {
+  border-color: var(--color-gold);
+  color: var(--color-gold);
+  background: var(--color-gold-ghost);
+}
+
+/* ─── GAME LOCK DISPLAY ──────────────────────────────────────────── */
+.game-lock-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-6);
+  text-align: center;
+  padding: var(--space-8);
+}
+
+.game-lock-name {
+  font-family: var(--font-ceremony);
+  font-size: var(--text-3xl);
+  font-weight: 700;
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-wide);
+  animation: fadeInUp 400ms var(--ease-out) forwards;
+}
+
+.game-lock-divider {
+  width: 80px;
+}
+
+/* ─── MATCH RESULT SCREEN ────────────────────────────────────────── */
+.result-flash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.result-flash.gold {
+  background: var(--color-gold);
+  animation: screen-flash-gold 200ms var(--ease-out) forwards;
+}
+
+.result-flash.white {
+  background: white;
+  animation: screen-flash-gold 200ms var(--ease-out) forwards;
+}
+
+.result-content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  z-index: 1;
+}
+
+.result-title {
+  font-family: var(--font-ceremony);
+  font-size: 72px;
+  font-weight: 700;
+  letter-spacing: var(--ls-wider);
+  line-height: 1;
+  animation: fadeInUp 400ms var(--ease-out) 100ms both;
+}
+
+.result-title.win   { color: var(--color-gold); }
+.result-title.loss  { color: var(--color-accent-silver); }
+
+.result-subtitle {
+  font-family: var(--font-technical);
+  font-size: var(--text-base);
+  letter-spacing: var(--ls-widest);
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  animation: fadeInUp 400ms var(--ease-out) 200ms both;
+}
+
+/* ─── MEMBERSHIP PITCH ───────────────────────────────────────────── */
+.pitch-overlay {
+  animation: iris-wipe 600ms var(--ease-out) forwards;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-12) var(--space-8) var(--space-20); /* extra bottom pad for download btn */
+  gap: var(--space-10);
+}
+
+.pitch-wordmark {
+  text-align: center;
+}
+
+.pitch-wordmark .wordmark-large {
+  font-family: var(--font-ceremony);
+  font-size: var(--text-5xl);
+  font-weight: 900;
+  letter-spacing: var(--ls-wider);
+  color: var(--color-gold);
+}
+
+.pitch-wordmark .founding-label {
+  font-family: var(--font-technical);
+  font-size: var(--text-sm);
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  margin-top: var(--space-2);
+}
+
+.pitch-body {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: var(--space-12);
+  width: 100%;
+  max-width: 960px;
+  align-items: start;
+}
+
+.pitch-id-card-wrapper {
+  display: flex;
+  justify-content: center;
+}
+
+.pitch-offer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.pitch-offer-heading {
+  font-family: var(--font-ceremony);
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  letter-spacing: var(--ls-wide);
+  color: var(--color-text-primary);
+  line-height: var(--lh-heading);
+}
+
+.pitch-offer-subheading {
+  font-family: var(--font-ceremony);
+  font-size: var(--text-lg);
+  color: var(--color-gold-dim);
+  letter-spacing: var(--ls-wide);
+  font-style: italic;
+}
+
+.pitch-offer-body {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  color: var(--color-text-secondary);
+  line-height: var(--lh-loose);
+}
+
+/* Charter tier cards */
+.pitch-tier-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-3);
+}
+
+.pitch-tier-card {
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+  padding: var(--space-5) var(--space-4);
+  text-align: center;
+  position: relative;
+}
+
+.pitch-tier-card.highlighted {
+  border-color: var(--color-gold);
+  background: linear-gradient(135deg, var(--color-gold-ghost), var(--color-surface-raised));
+}
+
+.pitch-tier-card.highlighted::before {
+  content: '★';
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--color-gold);
+  color: var(--color-void);
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 2px;
+}
+
+.pitch-tier-name {
+  font-family: var(--font-scifi);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: var(--ls-widest);
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-2);
+}
+
+.pitch-tier-card.highlighted .pitch-tier-name {
+  color: var(--color-gold);
+}
+
+.pitch-tier-tagline {
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  line-height: var(--lh-base);
+  font-style: italic;
+}
+
+.pitch-tier-note {
+  font-family: var(--font-technical);
+  font-size: 9px;
+  letter-spacing: var(--ls-wide);
+  color: var(--color-text-muted);
+  text-align: center;
+  margin-top: var(--space-2);
+}
+
+/* Pitch email */
+.pitch-email-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.pitch-maestro-line {
+  font-family: var(--font-ceremony);
+  font-size: var(--text-sm);
+  color: var(--color-maestro-dim);
+  letter-spacing: var(--ls-wide);
+  text-align: center;
+  font-style: italic;
+  margin-top: var(--space-4);
+}
+
+/* Pitch download */
+.pitch-download {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+}
+
+/* ─── MAESTRO TEXT (typewriter) ──────────────────────────────────── */
+.maestro-text::after {
+  content: '|';
+  animation: typewriter-cursor 800ms ease-in-out infinite;
+  color: var(--color-maestro);
+  margin-left: 1px;
+}
+
+.maestro-text.idle::after {
+  display: none;
+}
+
+/* ─── MAESTRO SIGIL ──────────────────────────────────────────────── */
+.maestro-sigil {
+  flex-shrink: 0;
+  animation: pulse-teal 3s ease-in-out infinite;
+}
+
+/* ─── OPPONENT SLIDE-IN ──────────────────────────────────────────── */
+.panel-opponent.entering .avatar-viewport {
+  animation: slideInRight var(--duration-slow) var(--ease-out) forwards;
+}
+
+/* ─── IRIS WIPE (transition to pitch) ────────────────────────────── */
+.iris-wipe-enter {
+  clip-path: circle(0% at 50% 50%);
+  animation: iris-wipe var(--duration-slower) var(--ease-out) forwards;
+}
+
+/* ─── MOBILE: MATCHGRID STACKED ──────────────────────────────────── */
+@media (max-width: 900px) {
+  .matchgrid-layout {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .panel-guest,
+  .panel-opponent {
+    height: 40vh;
+  }
+
+  .panel-center {
+    min-height: 50vh;
+    border-right: none;
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .maestro-bar {
+    position: sticky;
+    bottom: 0;
+  }
+
+  .avatar-viewport {
+    bottom: 80px;
+  }
+
+  .pitch-body {
+    grid-template-columns: 1fr;
+  }
+
+  .pitch-tier-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .game-lock-name {
+    font-size: var(--text-2xl);
+  }
+
+  .result-title {
+    font-size: 48px;
+  }
+}
