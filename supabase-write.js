@@ -1,0 +1,1 @@
+import {SUPABASE_API_KEYS} from "./supabase-keys.js"; export async function savePersonaToSupabase(p){return await fetch("https://luewqxgovmtrypidzzgb.supabase.co/rest/v1/personas",{method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_API_KEYS.anon,"Authorization":"Bearer "+SUPABASE_API_KEYS.anon},body:JSON.stringify(p)}).then(r=>r.json());}
