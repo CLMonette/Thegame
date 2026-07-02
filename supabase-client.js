@@ -1,1 +1,0 @@
-import {createClient} from "https://esm.sh/@supabase/supabase-js"; import {SUPABASE_API_KEYS} from "./supabase-keys.js"; export const supabase=createClient(SUPABASE_API_KEYS.url,SUPABASE_API_KEYS.anon);
